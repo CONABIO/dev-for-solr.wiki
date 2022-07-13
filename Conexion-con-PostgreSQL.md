@@ -37,7 +37,9 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
             </requestHandler>
 ```
 
-## 2. Crear el archivo data-config.xml en la misma carpeta que solrconfig.xml, este archivo contendrá la cadena de conexión, la consulta para obtener datos y los detalles sobre los campos entrantes.
+## 2. Crear el archivo data-config.xml
+
+ En la misma carpeta que solrconfig.xml, este archivo contendrá la cadena de conexión, la consulta para obtener datos y los detalles sobre los campos entrantes.
 
 
 ```
@@ -59,9 +61,13 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
 
 ```
 
-## 3. Edite el archivo de esquema administrado o, si no existe, cree el archivo schema.xml. Los campos entrantes definidos en el Paso 2 deben ser reconocibles por Solr. Cada campo entrante debe asignarse al tipo de datos reconocible de Solr, para que pueda analizar los datos.
+## 3. Edite el archivo de esquema administrado
 
-Al editar el archivo de esquema administrado, agregue los campos definidos anteriormente:
+Si no existe, crear el archivo schema.xml. Los campos entrantes definidos en el Paso 2 deben ser reconocibles por Solr. 
+
+Cada campo entrante debe asignarse al tipo de datos reconocible de Solr, para que pueda analizar los datos.
+
+Al editar el archivo de esquema administrado, agregar los campos definidos anteriormente:
 
 ```
     <field name="nombre" type="string" indexed="true" stored="true" />
@@ -75,7 +81,7 @@ Al editar el archivo de esquema administrado, agregue los campos definidos anter
 
 
 
-## 4. Descargue y copie el archivo jar del controlador jdbc para postgres en la carpeta "contrib/dataimporthandler/lib"
+## 4. Descargar y copiar el archivo jar del controlador jdbc para postgres en la carpeta "contrib/dataimporthandler/lib"
 
     [https://jdbc.postgresql.org/download.html](https://jdbc.postgresql.org/download.html)
 
