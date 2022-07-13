@@ -61,7 +61,7 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
 
 ```
 
-## 3. Edite el archivo de esquema administrado
+## 3. Editar el archivo de esquema administrado
 
 Si no existe, crear el archivo schema.xml. Los campos entrantes definidos en el Paso 2 deben ser reconocibles por Solr. 
 
