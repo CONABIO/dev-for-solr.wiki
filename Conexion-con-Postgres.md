@@ -18,12 +18,15 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
 
 
 ### Agregar las siguientes etiquetas debajo de la etiqueta <config> para que Solr recoja los JAR personalizados
+
+
 `
             <lib dir=”${solr.install.dir:../../../..}/contrib/dataimporthandler/lib” regex=”.*\.jar” />
             <lib dir=”${solr.install.dir:../../../..}/dist/” regex=”solr-dataimporthandler-.*\.jar” />
 `
 
 ###            Definir el controlador de solicitudes de importación de datos
+
 
 `
             <!– Un controlador de solicitudes para el controlador de importación de datos –>
@@ -34,7 +37,10 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
             </lst>
             </requestManejador>
 `
-       ## 2. Crear el archivo data-config.xml en la misma carpeta que solrconfig.xml, este archivo contendrá la cadena de conexión, la consulta para obtener datos y los detalles sobre los campos entrantes.
+
+## 2. Crear el archivo data-config.xml en la misma carpeta que solrconfig.xml, este archivo contendrá la cadena de conexión, la consulta para obtener datos y los detalles sobre los campos entrantes.
+
+
 `
             <configuración de datos>
            <dataSource type=”JdbcDataSource” name=”imdb-title-rating” driver=”org.postgresql.Driver” url=”jdbc:postgresql://127.0.0.1:5432/imdb” user=”postgrestest” password=” prueba” />
@@ -48,9 +54,9 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
            </dataConfig>
 `
 
-    ## 3. Edite el archivo de esquema administrado o, si no existe, cree el archivo schema.xml. Los campos entrantes definidos en el Paso 2 deben ser reconocibles por Solr. Cada campo entrante debe asignarse al tipo de datos reconocible de Solr, para que pueda analizar los datos.
+## 3. Edite el archivo de esquema administrado o, si no existe, cree el archivo schema.xml. Los campos entrantes definidos en el Paso 2 deben ser reconocibles por Solr. Cada campo entrante debe asignarse al tipo de datos reconocible de Solr, para que pueda analizar los datos.
 
-          Al editar el archivo de esquema administrado, agregue los campos definidos anteriormente:
+Al editar el archivo de esquema administrado, agregue los campos definidos anteriormente:
 
 `
          <nombre de campo=”tconst” tipo=”cadena” indexado=”verdadero” almacenado=”verdadero” />
@@ -59,6 +65,7 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
          <nombre de campo=”id” tipo=”cadena” indexado=”verdadero” almacenado=”verdadero” multivalor=”falso” />
 `
 
-  ## 4. Descargue y copie el archivo jar del controlador jdbc para postgres en la carpeta "contrib/dataimporthandler/lib"
+
+## 4. Descargue y copie el archivo jar del controlador jdbc para postgres en la carpeta "contrib/dataimporthandler/lib"
 
     https://jdbc.postgresql.org/download.html
