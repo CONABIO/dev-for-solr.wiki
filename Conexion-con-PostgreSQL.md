@@ -20,32 +20,32 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
 ### Agregar las siguientes etiquetas debajo de la etiqueta <config> para que Solr recoja los JAR personalizados
 
 
-`
+```
             <lib dir=”${solr.install.dir:../../../..}/contrib/dataimporthandler/lib” regex=”.*\.jar” />
             <lib dir=”${solr.install.dir:../../../..}/dist/” regex=”solr-dataimporthandler-.*\.jar” />
-`
+```
 
 ###            Definir el controlador de solicitudes de importación de datos
 
 
-`
+```
             <requestHandler name="/dataimport"
             class="org.apache.solr.handler.dataimport.DataImportHandler">
             <lst name="defaults">
             <str name="config">data-config.xml</str>
             </lst>
             </requestHandler>
-`
+```
 
 ## 2. Crear el archivo data-config.xml en la misma carpeta que solrconfig.xml, este archivo contendrá la cadena de conexión, la consulta para obtener datos y los detalles sobre los campos entrantes.
 
 
-`
+```
 <dataConfig>
-  <dataSource type="JdbcDataSource" name="imdb-title-rating" driver="org.postgresql.Driver" url="jdbc:postgresql://alfresco:alfresco@localhost:5432/snmb_development" user="alfresco" password="alfresco" />
+  <dataSource type="JdbcDataSource" name="imdb-title-rating" driver="org.postgresql.Driver" url="jdbc:postgresql://localhost:5432/snmb_development" user="alfresco" password="alfresco" />
   
- <document name="title_rating">
-  <entity name="rating" query="SELECT * FROM conglomerado_muestra;">
+ <document name="conglomerado_muestra">
+  <entity name="conglomerado" query="SELECT * FROM conglomerado_muestra;">
   <field column="nombre" name="nombre" />
   <field column="fecha_visita" name="fecha_visita" />
   <field column="tipo" name="tipo" />
@@ -57,31 +57,31 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
  </document>
 </dataConfig> 
 
-`
+```
 
 ## 3. Edite el archivo de esquema administrado o, si no existe, cree el archivo schema.xml. Los campos entrantes definidos en el Paso 2 deben ser reconocibles por Solr. Cada campo entrante debe asignarse al tipo de datos reconocible de Solr, para que pueda analizar los datos.
 
 Al editar el archivo de esquema administrado, agregue los campos definidos anteriormente:
 
-`
-      <field name="nombre" type="string" indexed="true" stored="true" />
+```
+    <field name="nombre" type="string" indexed="true" stored="true" />
     <field name="fecha_visita" type="date" indexed="true" stored="true" />
     <field name="tipo" type="string" indexed="true" stored="true" />
     <field name="estado" type="string" indexed="true" stored="true" />
     <field name="municipio" type="string" indexed="true" stored="true" />
     <field name="institucion" type="string" indexed="true" stored="true" />
     <field name="monitoreo_tipo" type="string" indexed="true" stored="true" />
+```
 
-`
 
 
 ## 4. Descargue y copie el archivo jar del controlador jdbc para postgres en la carpeta "contrib/dataimporthandler/lib"
 
-    https://jdbc.postgresql.org/download.html
+    [https://jdbc.postgresql.org/download.html](https://jdbc.postgresql.org/download.html)
 
 ## 5. El último paso es importar la data, por ejemplo, usando la interfaz web, seleccionando el core/dataimport/dataimport:
 
- ` http://44.234.42.238:8989/solr/#/omar_testing/dataimport/dataimport  `
+ ``` http://44.234.42.238:8989/solr/#/omar_testing/dataimport/dataimport  ```
  
 <img width="1274" alt="Screen Shot 2022-07-13 at 17 40 32" src="https://user-images.githubusercontent.com/4795507/178849152-4c335e12-27b9-448d-a160-5127b0264a47.png">
 
