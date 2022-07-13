@@ -78,3 +78,10 @@ Al editar el archivo de esquema administrado, agregue los campos definidos anter
 ## 4. Descargue y copie el archivo jar del controlador jdbc para postgres en la carpeta "contrib/dataimporthandler/lib"
 
     https://jdbc.postgresql.org/download.html
+
+## 5. El último paso es importa la data, por ejemplo, suando la interfaz web, seleccionando el core/dataimport/dataimport:
+
+ ` http://44.234.42.238:8989/solr/#/omar_testing/dataimport/dataimport  `
+ 
+<img width="1274" alt="Screen Shot 2022-07-13 at 17 40 32" src="https://user-images.githubusercontent.com/4795507/178849152-4c335e12-27b9-448d-a160-5127b0264a47.png">
+
