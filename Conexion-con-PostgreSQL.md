@@ -85,7 +85,9 @@ Al editar el archivo de esquema administrado, agregar los campos definidos anter
 
     https://jdbc.postgresql.org/download.html
 
-## 5. El último paso es importar la data, por ejemplo, usando la interfaz web, seleccionando el core/dataimport/dataimport:
+## 5. El último paso es importar la data
+
+Por ejemplo, usando la interfaz web, seleccionando el core/dataimport/dataimport:
 
  ``` http://44.234.42.238:8989/solr/#/omar_testing/dataimport/dataimport  ```
  
