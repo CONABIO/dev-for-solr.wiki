@@ -26,26 +26,27 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
      <lib path="../a-jar-that-does-not-exist.jar" />
   -->
 
-##############################################################################################################################
+######################################################################
 #
-#  Definir el controlador de solicitudes de importación de datos, el nombre data-config.xml es determinado por nosotros
+#  Definir el controlador de solicitudes de importación de datos, 
+#  el nombre data-config.xml es determinado por nosotros
 #
-##############################################################################################################################
+######################################################################
 
-            <lib dir=”${solr.install.dir:../../../..}/contrib/dataimporthandler/lib” regex=”.*\.jar” />
-            <lib dir=”${solr.install.dir:../../../..}/dist/” regex=”solr-dataimporthandler-.*\.jar” />
+<lib dir=”${solr.install.dir:../../../..}/contrib/dataimporthandler/lib” regex=”.*\.jar” />
+<lib dir=”${solr.install.dir:../../../..}/dist/” regex=”solr-dataimporthandler-.*\.jar” />
 
-            <requestHandler name="/dataimport"
-            class="org.apache.solr.handler.dataimport.DataImportHandler">
-            <lst name="defaults">
-            <str name="config">data-config.xml</str>
-            </lst>
-            </requestHandler>
+<requestHandler name="/dataimport"
+class="org.apache.solr.handler.dataimport.DataImportHandler">
+<lst name="defaults">
+<str name="config">data-config.xml</str>
+</lst>
+</requestHandler>
 ```
 
 ## 2. Crear el archivo data-config.xml
 
- En la misma carpeta que solrconfig.xml, este archivo contendrá la cadena de conexión y las consultas para obtener datos y los detalles sobre los campos entrantes.
+ En la misma carpeta que solrconfig.xml, este archivocontien las cadenas de conexión a las multiples fuentes dedatos así como las consultas para obtener datos y los detalles sobre los campos entrantes.
 
 
 ```
