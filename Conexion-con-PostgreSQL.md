@@ -16,19 +16,25 @@ Estos son los pasos para configurar el controlador de importación de datos para
 
 Actualizar solrconfig.xml para crear el controlador de solicitudes de "importación de datos" y permita que Solr lea archivos JAR personalizados publicados en la carpeta contrib/dataimporthandler/lib.
 
+`$ cd /opt/solr/solr-8.11.2/server/solr/sipecam/conf` donde sipecam es el nombre del core en este caso.
 
 ### Agregar las siguientes etiquetas debajo de la etiqueta <config> para que Solr recoja los JAR personalizados
 
 
 ```
+ <!--
+     <lib path="../a-jar-that-does-not-exist.jar" />
+  -->
+
+##############################################################################################################################
+#
+#  Definir el controlador de solicitudes de importación de datos, el nombre data-config.xml es determinado por nosotros
+#
+##############################################################################################################################
+
             <lib dir=”${solr.install.dir:../../../..}/contrib/dataimporthandler/lib” regex=”.*\.jar” />
             <lib dir=”${solr.install.dir:../../../..}/dist/” regex=”solr-dataimporthandler-.*\.jar” />
-```
 
-###            Definir el controlador de solicitudes de importación de datos
-
-
-```
             <requestHandler name="/dataimport"
             class="org.apache.solr.handler.dataimport.DataImportHandler">
             <lst name="defaults">
