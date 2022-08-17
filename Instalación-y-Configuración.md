@@ -16,6 +16,10 @@ Para iniciar el server en modo cloud:
 
 ` bin/solr start -c -p 8989 -h solr-node-1`
 
+También existe una forma de levantar solar en modo cloud con un comando interactivo que va haciendo preguntas:
+
+`bin/solr -e cloud`
+
 Para activar la autenticación:
 
 ` bin/solr auth enable -type basicAuth -credentials admin:000999000 -z localhost:9989  -blockUnknown true`
