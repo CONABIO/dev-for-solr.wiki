@@ -121,13 +121,39 @@ Cada campo entrante debe asignarse al tipo de datos reconocible de Solr, para qu
 Al editar el archivo de esquema administrado, agregar los campos definidos anteriormente:
 
 ```
-    <field name="nombre" type="string" indexed="true" stored="true" />
-    <field name="fecha_visita" type="date" indexed="true" stored="true" />
+ <field name="nombre" type="string" indexed="true" stored="true" />
+    <field name="fecha_visita" type="string" indexed="true" stored="true" />
     <field name="tipo" type="string" indexed="true" stored="true" />
     <field name="estado" type="string" indexed="true" stored="true" />
     <field name="municipio" type="string" indexed="true" stored="true" />
     <field name="institucion" type="string" indexed="true" stored="true" />
     <field name="monitoreo_tipo" type="string" indexed="true" stored="true" />
+    <field name="conglomerado_muestra" type="string" indexed="true" stored="true" />
+    <field name="camara_id" type="string" indexed="true" stored="true" />
+    <field name="archivo_nombre_original" type="string" indexed="true" stored="true" />
+    <field name="archivo" type="string" indexed="true" stored="true" />
+    <field name="presencia" type="string" indexed="true" stored="true" />
+    <field name="nombre_comun" type="string" indexed="true" stored="true" />
+    <field name="nombre_cientifico" type="string" indexed="true" stored="true" />
+    <field name="numero_individuos" type="string" indexed="true" stored="true" />
+    <field name="archivo_nombre_filesystem" type="string" indexed="true" stored="true" />
+    <field name="archivo_ruta_filesystem" type="string" indexed="true" stored="true" />
+    <!-- vsanchez: Indexando para la tabla de people_downloads en Zendro"/> -->
+    <field name="name" type="string" indexed="true" stored="true" />
+    <field name="email" type="string" indexed="true" stored="true" />
+    <field name="institution" type="string" indexed="true" stored="true" />
+    <field name="last_name" type="string" indexed="true" stored="true" />
+   
+    <!-- vsanchez: Indexando para la tabla de imagenes en Zendro" -->
+    <field name="Id_Ejemplar" type="string" indexed="true" stored="true"/>
+    <field name="Archivo" type="string" indexed="true" stored="true"/>
+    <field name="Familia" type="string" indexed="true" stored="true"/>
+    <field name="Genero" type="string" indexed="true" stored="true"/>
+    <field name="Especie" type="string" indexed="true" stored="true"/>
+
+   <!-- vsanchez: Indexando para la tabla de audios en zendro -->
+    <field name="Id_Grabacion" type="string" indexed="true" stored="true"/>
+    <field name="base" type="string" indexed="true" stored="true"/>
 ```
 
 
