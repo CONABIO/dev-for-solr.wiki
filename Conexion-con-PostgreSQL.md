@@ -45,25 +45,69 @@ Actualizar solrconfig.xml para crear el controlador de solicitudes de "importaci
 
 ## 2. Crear el archivo data-config.xml
 
- En la misma carpeta que solrconfig.xml, este archivo contendrá la cadena de conexión, la consulta para obtener datos y los detalles sobre los campos entrantes.
+ En la misma carpeta que solrconfig.xml, este archivo contendrá la cadena de conexión y las consultas para obtener datos y los detalles sobre los campos entrantes.
 
 
 ```
 <dataConfig>
-  <dataSource type="JdbcDataSource" name="imdb-title-rating" driver="org.postgresql.Driver" url="jdbc:postgresql://localhost:5432/snmb_development" user="alfresco" password="alfresco" />
-  
- <document name="conglomerado_muestra">
-  <entity name="conglomerado" query="SELECT * FROM conglomerado_muestra;">
-  <field column="nombre" name="nombre" />
-  <field column="fecha_visita" name="fecha_visita" />
-  <field column="tipo" name="tipo" />
-  <field column="estado" name="estado" />
-  <field column="municipio" name="municipio" />
-  <field column="institucion" name="institucion" />
-  <field column="monitoreo_tipo" name="monitoreo_tipo" />
-  </entity>
- </document>
-</dataConfig> 
+
+  <dataSource type="JdbcDataSource" name="snmb" driver="org.postgresql.Driver" url="jdbc:postgresql://localhost:5432/snmb_development" user="alfresco" password="alfresco...." />
+  <dataSource type="JdbcDataSource" name="zendro" driver="org.postgresql.Driver" url="jdbc:postgresql://localhost:5432/zendro_development" user="alfresco" password="alfresco...." />
+
+  <document name="snmb_sipecam">
+    <entity name="conglomerado_muestra" dataSource="snmb" query="SELECT * FROM conglomerado_muestra;">
+      <field column="nombre" name="nombre" />
+      <field column="fecha_visita" name="fecha_visita" />
+      <field column="tipo" name="tipo" />
+      <field column="estado" name="estado" />
+      <field column="municipio" name="municipio" />
+      <field column="institucion" name="institucion" />
+      <field column="monitoreo_tipo" name="monitoreo_tipo" />
+    </entity>
+    <entity name="archivo_camara" dataSource="snmb" query="SELECT * FROM archivo_camara_filesystem;">
+      <field column="id" name="id" />
+      <field column="camara_id" name="camara_id" />
+      <field column="archivo_nombre_original" name="archivo_nombre_original" />
+      <field column="archivo" name="archivo" />
+      <field column="presencia" name="presencia" />
+      <field column="nombre_comun" name="nombre_comun" />
+      <field column="nombre_cientifico" name="nombre_cientifico" />
+      <field column="numero_individuoes" name="nombre_individuos" />
+      <field column="archivo_nombre_filesystem" name="archivo_nombre_filesystem" />
+      <field column="archivo_ruta_filesystem" name="archivo_ruta_filesystem" />
+    </entity>
+    <entity name="people_downloads" dataSource="zendro"  query="select distinct name, last_name, institution, email from people_downloads;">
+      <field column="name" />
+      <field column="last_name" />
+      <field column="institution" />
+      <field column="email" />
+    </entity>
+    <entity name="imagenes" dataSource="zendro"  query="select 'imagenes' as base, &quot;Id_Ejemplar&quot;, &quot;Archivo&quot;, &quot;Familia&quot;, &quot;Genero&quot;, &quot;Especie&quot; from imagenes;">
+      <field column="base" />
+      <field column="Id_Ejemplar" />
+      <field column="Archivo" />
+      <field column="Familia" />
+      <field column="Genero" />
+      <field column="Especie" />
+    </entity>
+    <entity name="audios" dataSource="zendro" query="select 'audios' as base, &quot;Id_Ejemplar&quot;, &quot;Id_Grabacion&quot;, &quot;Familia&quot;, &quot;Genero&quot;, &quot;Especie&quot; from audios;">
+      <field column="base" />
+      <field column="Id_Ejemplar" />
+      <field column="Id_Grabacion" />
+      <field column="Familia" />
+      <field column="Genero" />
+      <field column="Especie" />
+    </entity>
+    <entity name="join_images_audios" dataSource="zendro" query="select imagenes.&quot;Id_Ejemplar&quot;, imagenes.&quot;Archivo&quot;, imagenes.&quot;Familia&quot;, imagenes.&quot;Genero&quot;, imagenes.&quot;Especie&quot;, audios.&quot;Id_Grabacion&quot;, audios.&quot;Familia&quot;, audios.&quot;Genero&quot;, audios.&quot;Especie&quot; FROM imagenes INNER JOIN audios ON imagenes.&quot;Id_Ejemplar&quot;=audios.&quot;Id_Ejemplar&quot;;">
+      <field column="Id_Ejemplar" />
+      <field column="Archivo" />
+      <field column="Familia" />
+      <field column="Genero" />
+      <field column="Especie" />
+      <field column="Id_Grabacion" />
+    </entity>
+  </document>
+</dataConfig>
 
 ```
 
