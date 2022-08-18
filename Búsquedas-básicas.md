@@ -17,3 +17,21 @@ curl "http://localhost:8983/solr/techproducts/select?indent=on&q=*:*"
 Lo que sucede aquí es que estamos usando el parámetro de consulta de Solr (q) con una sintaxis especial que solicita todos los documentos en el índice (*:*). Sin embargo, no se nos devuelven todos los documentos debido a que el valor predeterminado para un parámetro llamado filas, que puede ver en el formulario, es 10. Puede cambiar el parámetro en la interfaz de usuario o en los valores predeterminados si lo desea.
 
 Solr tiene opciones de búsqueda muy poderosas, y este tutorial no podrá cubrirlas todas. Pero podemos cubrir algunos de los tipos de consultas más comunes.
+
+## Buscar por un simple término
+
+Obtener todos los documentos con el criterio: **foundation**
+
+```
+curl "http://localhost:8983/solr/techproducts/select?q=foundation"
+```
+
+Restringir los campos en la respuesta, usar el parámetro fl, el cual puede tomar vaolres separados por comas de los nombres de los campos
+
+```
+curl "http://localhost:8983/solr/techproducts/select?q=foundation&fl=id"
+
+
+```
+
+## 
