@@ -82,3 +82,8 @@ curl "http://localhost:8983/solr/techproducts/select?q=%2Belectronics+-music"
 ```
 
 Esta vez obtienes 13 resultados.
+
+## Cómo continuar
+
+1) Más información sobre búsquedas
+2) Conocer los conceptos de Solr como: faceting, administración de schema
