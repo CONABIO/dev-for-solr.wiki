@@ -58,3 +58,27 @@ Para usarlo con curl, tenga en cuenta que el espacio entre los términos debe co
 curl "http://localhost:8983/solr/techproducts/select?q=\"CAS+latency\""
 ```
 
+## Combinar búsquedas
+
+De manera predeterminada, cuando busca varios términos y/o frases en una sola consulta, Solr solo requerirá que uno de ellos esté presente para que un documento coincida. Los documentos que contengan más términos se ordenarán más arriba en la lista de resultados.
+
+Puede requerir que un término o frase esté presente prefijándolo con un +; por el contrario, para no permitir la presencia de un término o frase, antepóngalo con un -.
+
+Para buscar documentos que contengan los términos "electronics" y "music", ingrese +electronics +music en el cuadro q en la pestaña Consulta de IU de administración.
+
+Si usa curl, debe codificar el carácter + porque tiene un propósito reservado en las URL (codificar el carácter de espacio). La codificación para + es %2B como en:
+
+```
+
+curl "http://localhost:8983/solr/techproducts/select?q=%2Belectronics%20%2Bmusic"
+```
+
+Solo debe obtener un único resultado.
+
+Para buscar documentos que contengan el término "electronics" pero que no contengan el término "music", ingrese +electronics -music en el cuadro q en la IU de administración. Para curl, nuevamente, codifique la URL + como %2B como en:
+
+```
+curl "http://localhost:8983/solr/techproducts/select?q=%2Belectronics+-music"
+```
+
+Esta vez obtienes 13 resultados.
