@@ -27,6 +27,7 @@ Please provide a name for your new collection: [gettingstarted]
 ```
 
 Aquí vamos a indicar que la colección use este nombre:
+
 4 `techproducts`
 
 En las siguientes dos preguntas vamos con el default:
