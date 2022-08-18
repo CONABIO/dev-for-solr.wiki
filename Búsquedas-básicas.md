@@ -30,8 +30,31 @@ Restringir los campos en la respuesta, usar el parámetro fl, el cual puede toma
 
 ```
 curl "http://localhost:8983/solr/techproducts/select?q=foundation&fl=id"
-
-
 ```
 
-## 
+o
+
+```
+http://localhost:8983/solr/techproducts/select?fl=id%2C%20name%2C%20price%2C%20author&indent=true&q.op=OR&q=foundation
+```
+
+## Busquedas por campos
+
+Esta búsqueda encuentra todos los documentos que contienen el término "electrónica" en cualquier parte de los campos indexados. Sin embargo, podemos ver en lo anterior que hay un campo cat (para "category"). Si limitamos nuestra búsqueda solo a documentos con la categoría "electrónica", los resultados serán más precisos para nuestros usuarios.
+
+Actualice su consulta en el campo q de la IU de administración para que sea cat:electronics. Ahora obtienes 12 resultados:
+
+```
+curl "http://localhost:8983/solr/techproducts/select?q=cat:electronics"
+```
+
+## Búsqueda por frase
+
+Para buscar una frase de varios términos, escríbala entre comillas dobles: q="términos múltiples aquí". Por ejemplo, busque "CAS latency" ingresando esa frase entre comillas en el cuadro q en la IU de administración.
+
+Para usarlo con curl, tenga en cuenta que el espacio entre los términos debe convertirse en "+" en una URL, así:
+
+```
+curl "http://localhost:8983/solr/techproducts/select?q=\"CAS+latency\""
+```
+
