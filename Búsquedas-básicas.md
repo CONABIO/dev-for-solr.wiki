@@ -35,7 +35,7 @@ curl "http://localhost:8983/solr/techproducts/select?q=foundation&fl=id"
 o
 
 ```
-http://localhost:8983/solr/techproducts/select?fl=id%2C%20name%2C%20price%2C%20author&indent=true&q.op=OR&q=foundation
+http://localhost:8983/solr/techproducts/select?fl=cat%2C%20name%2C%20price%2C%20inStock&indent=true&q.op=OR&q=foundation
 ```
 
 ## Busquedas por campos
