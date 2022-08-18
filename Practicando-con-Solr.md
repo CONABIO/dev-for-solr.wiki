@@ -2,6 +2,10 @@ Ya sabemos como instalar solr, pero vamos a hacer una guia practica que nos perm
 
 ### Instalar y Configurar Solr en modo cloud con 2 nodos y cargar una colección de ejemplo
 
+[Descarga de binarios](https://www.apache.org/dyn/closer.lua/solr/solr/9.0.0/solr-9.0.0.tgz?action=download)
+
+Instalación y Configuración:
+
 `tar zxf solr-8.11.2.tgz`
 
 ` cd solr-8.11.2`
@@ -56,3 +60,23 @@ Successfully set-property updateHandler.autoSoftCommit.maxTime to 3000
 SolrCloud example running, please visit: http://localhost:8983/solr
 ```
 **Perfecto!** ya tenemos solr corriendo y listo para recibir datos.
+
+
+***
+
+### Indexación de la data Techproducts
+
+
+Solr incluye la herramienta `bin/post` para facilitar la indexación de varios tipos de documentos. Usaremos esta herramienta para los ejemplos de indexación a continuación.
+
+Linux/Mac
+
+```
+solr-8.11.0:$ bin/post -c techproducts example/exampledocs/*
+```
+
+Windows
+```
+C:\solr-8.11.0> java -jar -Dc=techproducts -Dauto example\exampledocs\post.jar example\exampledocs\*
+```
+
