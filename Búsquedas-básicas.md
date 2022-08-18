@@ -40,7 +40,7 @@ http://localhost:8983/solr/techproducts/select?fl=id%2C%20name%2C%20price%2C%20a
 
 ## Busquedas por campos
 
-Esta búsqueda encuentra todos los documentos que contienen el término "electrónica" en cualquier parte de los campos indexados. Sin embargo, podemos ver en lo anterior que hay un campo cat (para "category"). Si limitamos nuestra búsqueda solo a documentos con la categoría "electrónica", los resultados serán más precisos para nuestros usuarios.
+Esta búsqueda encuentra todos los documentos que contienen el término "electronics" en cualquier parte de los campos indexados. Sin embargo, podemos ver en lo anterior que hay un campo cat (para "category"). Si limitamos nuestra búsqueda solo a documentos con la categoría "electronics", los resultados serán más precisos para nuestros usuarios.
 
 Actualice su consulta en el campo q de la IU de administración para que sea cat:electronics. Ahora obtienes 12 resultados:
 
