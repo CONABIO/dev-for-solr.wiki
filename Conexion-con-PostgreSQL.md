@@ -14,7 +14,12 @@ PostgreSQL es compatible con JDBC, por lo que configurar el controlador de impor
 
 Estos son los pasos para configurar el controlador de importación de datos para PostgreSQL:
 
-Actualizar solrconfig.xml para crear el controlador de solicitudes de "importación de datos" y permita que Solr lea archivos JAR personalizados publicados en la carpeta contrib/dataimporthandler/lib.
+Actualizar solrconfig.xml para crear el controlador de solicitudes de "importación de datos" y permita que Solr lea archivos JAR personalizados publicados de la carpeta 
+
+```
+../solr-8.11.2/contrib/dataimporthandler/lib
+```
+
 
 `$ cd /opt/solr/solr-8.11.2/server/solr/sipecam/conf` donde sipecam es el nombre del core en este caso.
 
