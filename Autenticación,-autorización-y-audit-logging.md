@@ -14,3 +14,36 @@ Para audit logging se puede usar:
 - Solr log
 - Multi-destination
 
+Independientemente del tipo de autenticación elegida, se debe crear un archivo llamado *security.json* el cuál tendrá los bloques **authentication** y **authorization**. Este archivo deberá vivir en *SOLR_HOME*, que es el directorio donde se almacenan nuestros cores y puede ser identificado por la presencia del archivo *solr.xml* en la misma carpeta. Un ejemplo que podemos encontrar en la documentación de Solr para este archivo es el que sigue:
+
+`{
+"authentication":{ 
+   "blockUnknown": true, 
+   "class":"solr.BasicAuthPlugin",
+   "credentials":{"solr":"IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0= Ndd7LKvVBAaZIF0QAVi1ekCfAJXr1GGfLtRUXhgrF8c="}, 
+   "realm":"My Solr users", 
+   "forwardCredentials": false 
+},
+"authorization":{
+   "class":"solr.RuleBasedAuthorizationPlugin",
+   "permissions":[{"name":"security-edit",
+      "role":"admin"}], 
+   "user-role":{"solr":"admin"} 
+}}`
+
+En el bloque de **authentication** debemos indicar en la clase el plugin utilizado, en este caso fue BasicAuthPlugin. Dentro de credentials irán los usuarios seguido de su contraseña codificada. realm será sustituido por el mensaje que tiene a su derecha en la ventana de inicio de sesión. Por otro lado, el bloque de **authorization** nos permite definir los permisos para cada usuario y su rol. 
+
+El archivo *security.json* podrá estar almacenado de forma local si usamos Solr en modo standalone (local). En caso de estar usando SolrCloud, debemos cargar dicho archivo a ZooKeeper.
+
+Una vez creado el archivo y cargado a la ubicación específicada es necesario reiniciar Solr en todos sus puertos. Por ejemplo: 
+
+`bin/solr restart -p 8989`
+
+Cuando intentemos volver a acceder al localhost nos aparecerá lo siguiente
+
+![Login Screen. [Overview of the Solr Admin UI](https://solr.apache.org/guide/8_11/overview-of-the-solr-admin-ui.html)](https://solr.apache.org/guide/8_11/images/overview-of-the-solr-admin-ui/login.png)
+
+
+Referencias: 
+
+* [Solr's Not-So-Basic Auth - Jason Gerlowski, Lucidworks](https://www.youtube.com/watch?v=_RS-l9l1ZxQ)
