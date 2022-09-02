@@ -37,12 +37,29 @@ El archivo *security.json* podrá estar almacenado de forma local si usamos Solr
 
 Una vez creado el archivo y cargado a la ubicación específicada es necesario reiniciar Solr en todos sus puertos. Por ejemplo: 
 
-`bin/solr restart -p 8989`
+`$ bin/solr restart -p 8989`
 
 Cuando intentemos volver a acceder al localhost nos aparecerá lo siguiente
 
 ![Login Screen. [Overview of the Solr Admin UI](https://solr.apache.org/guide/8_11/overview-of-the-solr-admin-ui.html)](https://solr.apache.org/guide/8_11/images/overview-of-the-solr-admin-ui/login.png)
 
+### Consultas 
+
+Como vimos en la imagen anterior, si queremos realizar consultas desde la interfaz web debemos ingresar con nuestras credenciales al Login Screen. También sabemos que se pueden hacer las solicitudes desde terminarl mediante comandos curl. Usualmente sólo tendríamos que ejecutar lo siguiente: 
+
+`curl localhost:<puerto>/solr/<nombre_del_core>/select?q=*:*`
+
+Pero como ahora queremos acceder con nuestras credenciales debemos agregar la bandera *-- user*:
+
+`curl --user <usuario>:<contraseña_sin_codificar> localhost:<puerto>/solr/<nombre_del_core>/select?q=*:*`
+
+### Creación de nuevos usuarios
+
+Para esto existen dos puntos de entrada `http://localhost:8983/solr/admin/authentication` o `http://localhost:8983/api/cluster/security/authentication`
+
+Si usamos el primer punto de entrada tendríamos que correr lo siguiente en terminal: 
+
+`curl --user <usuario>:<contraseña_sin_codificar> http://localhost:<puerto>/solr/admin/authentication -H 'Content-type:application/json' -d '{"set-user": {"nuevousuario1":"contraseñausuario1", "nuevousuario2":"contraseñausuario2"}}'`
 
 Referencias: 
 
