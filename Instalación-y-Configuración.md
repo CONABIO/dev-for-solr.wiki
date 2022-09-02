@@ -1,8 +1,12 @@
-Estamos usando solr-8.11.2, [Esta es la liga para descargarlo](https://solr.apache.org/downloads.html)
+Estamos usando el binary release solr-8.11.2, [esta es la liga para descargarlo](https://solr.apache.org/downloads.html)
 
 Instalación
 
-Solamente hay que descomprimir el tar.gz y entrar en el directorio
+Solamente hay que descomprimir el tar.gz. Se puede hacer desde la terminal con el siguiente comando
+
+`$ tar -xvzf ./solr-8.11.2.tgz -C <su_directorio_elegido>`
+
+y en su directorio dirigirse a
 
 `$ cd solr-8.11.2/server`
 
