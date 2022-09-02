@@ -33,3 +33,9 @@ Para deshabilitarlo:
 `bin/solr auth disable -z localhost:9989`
 
 la bandera -z con el parametro localhost:9989 es para inidicarle en que puerto y host esta corriendo ZooKeeper, que es donde se administran las configuraciones.
+
+Una vez instalado, podemos crear un core en el cuál almacenaremos los datos para su búsqueda. Para ello debemos estar colocados en la carpeta donde fue instalado Solr y correr el siguiente comando: 
+
+`$ bin/solr create -c <nombre_del_core> -p <puerto_donde_vive`
+
+La carga de archivos se podrá realizar de bases de datos o archivos de texto plano preexistentes. 
