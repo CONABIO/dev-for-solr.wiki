@@ -1,4 +1,4 @@
-Estamos usando el binary release solr-8.11.2, [esta es la liga para descargarlo](https://solr.apache.org/downloads.html)
+Estamos usando el binary release solr-8.11.2, [esta es la liga para descargarlo.](https://solr.apache.org/downloads.html)
 
 Instalación
 
